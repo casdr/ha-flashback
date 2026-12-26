@@ -1,0 +1,31 @@
+{
+  "domain": "flashback",
+  "name": "Flashback camera",
+  "bluetooth": [
+    {
+      "manufacturer_id": 3094,
+      "connectable": true
+    }
+  ],
+  "categories": [
+    "productivity_information.documents_photos"
+  ],
+  "codeowners": [
+    "@casdr"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "bluetooth_adapters"
+  ],
+  "documentation": "https://github.com/casdr/ha-flashback",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/casdr/ha-flashback/issues",
+  "loggers": [
+    "custom_components.flashback"
+  ],
+  "requirements": [
+    "scipy==1.18.1"
+  ],
+  "version": "0.4.0"
+}

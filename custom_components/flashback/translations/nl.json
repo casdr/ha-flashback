@@ -1,0 +1,68 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "wifi": {
+        "title": "{name}",
+        "description": "De camera verbindt met dit netwerk terwijl Home Assistant de foto's kopieert. Alleen 2,4 GHz werkt.",
+        "data": {
+          "ssid": "Wifi-naam",
+          "password": "Wifi-wachtwoord"
+        }
+      }
+    },
+    "error": {
+      "invalid_ssid": "De wifi-naam moet 1 tot 32 bytes lang zijn."
+    },
+    "abort": {
+      "already_configured": "Deze camera is al ingesteld.",
+      "already_in_progress": "Deze camera wordt al ingesteld.",
+      "no_devices_found": "Geen camera gevonden. Span hem op, koppel USB los en sluit de Flashback-app."
+    }
+  },
+  "entity": {
+    "button": {
+      "fetch_photos": {
+        "name": "Foto's ophalen"
+      }
+    },
+    "switch": {
+      "automatic_fetch": {
+        "name": "Automatisch ophalen"
+      }
+    },
+    "select": {
+      "preset": {
+        "name": "Preset",
+        "state": {
+          "none": "Geen",
+          "disposable": "Disposable",
+          "point_shoot": "Point & Shoot",
+          "rangefinder": "Rangefinder",
+          "monochrome": "Monochrome",
+          "flashback_classic": "Flashback Classic"
+        }
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "fetching": "Foto's ophalen",
+          "ready": "Klaar",
+          "out_of_range": "Niet opgespannen of buiten bereik"
+        }
+      },
+      "photos_left": {
+        "name": "Foto's over",
+        "unit_of_measurement": "foto's"
+      },
+      "battery": {
+        "name": "Batterij"
+      },
+      "last_fetch": {
+        "name": "Laatst opgehaald"
+      }
+    }
+  }
+}

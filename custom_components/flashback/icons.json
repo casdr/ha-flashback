@@ -1,0 +1,34 @@
+{
+  "entity": {
+    "button": {
+      "fetch_photos": {
+        "default": "mdi:camera-burst"
+      }
+    },
+    "select": {
+      "preset": {
+        "default": "mdi:palette"
+      }
+    },
+    "sensor": {
+      "last_fetch": {
+        "default": "mdi:download"
+      },
+      "photos_left": {
+        "default": "mdi:film"
+      },
+      "status": {
+        "default": "mdi:camera",
+        "state": {
+          "fetching": "mdi:camera-burst",
+          "out_of_range": "mdi:camera-off"
+        }
+      }
+    },
+    "switch": {
+      "automatic_fetch": {
+        "default": "mdi:autorenew"
+      }
+    }
+  }
+}

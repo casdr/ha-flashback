@@ -1,0 +1,68 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "wifi": {
+        "title": "{name}",
+        "description": "The camera joins this network while Home Assistant copies its photos. It only supports 2.4 GHz.",
+        "data": {
+          "ssid": "WiFi name",
+          "password": "WiFi password"
+        }
+      }
+    },
+    "error": {
+      "invalid_ssid": "The WiFi name must be 1 to 32 bytes."
+    },
+    "abort": {
+      "already_configured": "This camera is already set up.",
+      "already_in_progress": "This camera is already being set up.",
+      "no_devices_found": "No camera found. Wind it, unplug USB and close the Flashback app."
+    }
+  },
+  "entity": {
+    "button": {
+      "fetch_photos": {
+        "name": "Fetch photos"
+      }
+    },
+    "switch": {
+      "automatic_fetch": {
+        "name": "Automatic fetch"
+      }
+    },
+    "select": {
+      "preset": {
+        "name": "Preset",
+        "state": {
+          "none": "None",
+          "disposable": "Disposable",
+          "point_shoot": "Point & Shoot",
+          "rangefinder": "Rangefinder",
+          "monochrome": "Monochrome",
+          "flashback_classic": "Flashback Classic"
+        }
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "fetching": "Fetching photos",
+          "ready": "Ready",
+          "out_of_range": "Not wound or out of range"
+        }
+      },
+      "photos_left": {
+        "name": "Photos left",
+        "unit_of_measurement": "photos"
+      },
+      "battery": {
+        "name": "Battery"
+      },
+      "last_fetch": {
+        "name": "Last fetch"
+      }
+    }
+  }
+}
