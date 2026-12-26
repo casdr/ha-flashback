@@ -1,59 +1,65 @@
 ---
 name-template: '$RESOLVED_VERSION'
 tag-template: '$RESOLVED_VERSION'
-change-template: '- [#$NUMBER] $TITLE [@$AUTHOR](https://github.com/$AUTHOR)'
+change-template: '- $CHANGE_TITLE ($CHANGE_REFERENCE) $CHANGE_AUTHORS'
 sort-direction: ascending
 
-exclude-labels:
-  - 'skip-changelog'
-
 categories:
+  - type: pre-exclude
+    when:
+      label: 'skip-changelog'
+
   - title: "🚨 Breaking changes"
-    labels:
-      - "breaking-change"
+    when:
+      label: "breaking-change"
   - title: "✨ New features"
-    labels:
-      - "new-feature"
+    when:
+      label: "new-feature"
   - title: "🐛 Bug fixes"
-    labels:
-      - "bugfix"
+    when:
+      label: "bugfix"
   - title: "🚀 Enhancements"
-    labels:
-      - "enhancement"
-      - "refactor"
-      - "performance"
+    when:
+      labels:
+        - "enhancement"
+        - "refactor"
+        - "performance"
   - title: "🧰 Maintenance"
-    labels:
-      - "maintenance"
-      - "ci"
-      - "security"
+    when:
+      labels:
+        - "maintenance"
+        - "ci"
+        - "security"
   - title: "📚 Documentation"
-    labels:
-      - "documentation"
+    when:
+      label: "documentation"
   - title: "⬆️ Dependency updates"
     collapse-after: 1
-    labels:
-      - "dependencies"
+    when:
+      label: "dependencies"
 
-version-resolver:
-  major:
-    labels:
-      - "major"
-      - "breaking-change"
-  minor:
-    labels:
-      - "minor"
-      - "new-feature"
-  patch:
-    labels:
-      - "bugfix"
-      - "ci"
-      - "dependencies"
-      - "documentation"
-      - "enhancement"
-      - "performance"
-      - "refactor"
-  default: patch
+  - type: version-resolver
+    semver-increment: major
+    when:
+      label: "breaking-change"
+  # Dependabot adds "major" and "minor" for the version of the dependency, not ours.
+  - type: version-resolver
+    semver-increment: patch
+    exclusive: true
+    when:
+      label: "dependencies"
+  - type: version-resolver
+    semver-increment: major
+    when:
+      label: "major"
+  - type: version-resolver
+    semver-increment: minor
+    when:
+      labels:
+        - "minor"
+        - "new-feature"
+  - type: version-resolver
+    semver-increment: patch
 
 template: |
   ## What’s changed
