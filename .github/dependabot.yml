@@ -35,3 +35,12 @@ updates:
         update-types:
           - minor
           - patch
+    ignore:
+      # Same versions as Home Assistant and manifest.json, so the tests use what runs.
+      - dependency-name: "aiousbwatcher"
+      - dependency-name: "bleak*"
+      - dependency-name: "bluetooth-*"
+      - dependency-name: "dbus-fast"
+      - dependency-name: "habluetooth"
+      - dependency-name: "scipy"
+      - dependency-name: "serialx"
